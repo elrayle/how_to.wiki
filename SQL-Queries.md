@@ -24,8 +24,9 @@ select _COLUMN_NAMES_ from _TABLE_NAME_ where _WHERE_CLAUSE_ order by id;
 ```
 
 sort by id and list last N rows (NOTE: limit has to come after sorting)
+```
 select _COLUMN_NAMES_ from _TABLE_NAME_ order by id desc limit _NUM_ROWS_;  
-
+```
 NOTE: It starts one row after the _START_ value.  If you have O, it will list rows 21-25.
 
 
