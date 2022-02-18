@@ -1,11 +1,8 @@
-FAQ
-
-
 # Postgres command line
 
 **Reference: http://blog.jasonmeridth.com/posts/postgresql-command-line-cheat-sheet/**
 
-SEE [[SQL]] for Query Examples
+See [[SQL Queries]] for query examples
 
 
 ***
