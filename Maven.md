@@ -52,7 +52,7 @@ _NOTE: Described steps are for Eclipse._
 * for each jar to be accessed locally
   * add directories for each level of the groupID (ex. `/repo`**/edu/cornell/clo/**)
   * add jar name (aka artifactId) without the version (ex. `/repo/edu/cornell/clo`**/messageQueue**)
-  * add directory for the version of the jar (ex. `/repo/edu/cornell/clo/messageQueue`**/0.4.1)
+  * add directory for the version of the jar (ex. `/repo/edu/cornell/clo/messageQueue`**/0.4.1**)
   * put the jar in that directory (ex. `/repo/edu/cornell/clo/messageQueue/0.4.1`**/messageQueue-0.4.1.jar**)
 
 #### In POM (for the project that wants to access the jars)
