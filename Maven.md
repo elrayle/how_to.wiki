@@ -1,3 +1,5 @@
+[My stackoverflow.com answer](https://stackoverflow.com/a/19226672/2854941) to question about how to include local jar files in Maven project.
+
 _NOTE: Described steps are for Eclipse._
 
 ### Generate jar/war
