@@ -1,6 +1,22 @@
 _NOTE: Syntax may be slightly different for each database._
 
 
+
+Queries for table values
+
+### List values for a specific column
+
+```
+select _COLUMN_NAME_ from _DATABASE_NAME_._TABLE_NAME_;
+```
+
+OR
+
+```
+use _DATABASE_NAME_;
+select _COLUMN_NAME_ from _TABLE_NAME_;
+```
+
 ***
 ## List values for a range of rows
 
