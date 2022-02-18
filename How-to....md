@@ -5,6 +5,7 @@
 
 ### Databases
 
+* [[SQL Queries]]
 * [[MySQL]]
 * [[Postgres]]
 * [[sqlite]]
