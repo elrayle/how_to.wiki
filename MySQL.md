@@ -1,5 +1,3 @@
-# MySQL command line
-
 See [[SQL Queries]] for query examples
 
 ***
