@@ -66,7 +66,7 @@ _NOTE: Described steps are for Eclipse._
       <url>file://${project.basedir}/repo</url>
     </repository>
   </repositories>
-``
+```
 * add the dependency on the local jar
 ```
   <dependency>
