@@ -1,17 +1,39 @@
 ### Operating Systems
 
+* [[Windows]]
+* [[UNIX]]
+
 ### Databases
+
+* [[MySQL]]
+* [[Postgres]]
+* [[sqlite]]
+* [[Solr]]
+* [[Solrizer Reference]]
+* [[Valkyrie]]
 
 ### SysOpts
 
 * [[EB]]
+* [[Roo]]
+
 
 ### Compilation & CI Tools
 
 * [[DM]]
 * [[Maven]]
 
-### Languages
+### Languages (coding)
+
+* [[PHP]]
+* [[Ruby & Rails]]
+* [[javascript]]
+* [[RSpec]]
+
+### Languages (encoding)
+
+* [[RDF]]
+
 
 ### Components
 
@@ -20,30 +42,17 @@
 ### Documentation
 
 * [[Confluence]]
+* [[yardoc]]
 
 ### Editors & IDEs
 
 * [[Eclipse]]
 * [[MatLab]]
-
-### Applications
-
-* [[Raven]]
-* [[RDF]]
-* [[Roo]]
-* [[Ruby & Rails]]
-* [[Sound Processing]]
-* [[SVN]]
-* [[Windows]]
-* [[Images]]
-* [[javascript]]
-* [[MySQL]]
-* [[Postgres]]
-* [[RSpec]]
-* [[Solr]]
-* [[Solrizer Reference]]
-* [[sqlite]]
-* [[UNIX]]
-* [[Valkyrie]]
 * [[VI]]
-* [[yardoc]]
+
+### Misc
+
+* [[Images]]
+* [[Raven]]
+* [[Sound Processing]]
+
