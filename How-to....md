@@ -1,11 +1,33 @@
-* [[cancan]]
+### Operating Systems
+
+### Databases
+
+### SysOpts
+
 * [[EB]]
-* [[Confluence]]
+
+### Compilation & CI Tools
+
 * [[DM]]
+* [[Maven]]
+
+### Languages
+
+### Components
+
+* [[cancan]]
+
+### Documentation
+
+* [[Confluence]]
+
+### Editors & IDEs
+
 * [[Eclipse]]
 * [[MatLab]]
-* [[Maven]]
-* [[PHP]]
+
+### Applications
+
 * [[Raven]]
 * [[RDF]]
 * [[Roo]]
