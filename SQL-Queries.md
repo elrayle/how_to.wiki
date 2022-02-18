@@ -20,23 +20,25 @@ _NOTE: The first record in the results will be one row after the _START_ value.Â
 
 
 
-### Select and Sort
+## Select and Sort
 
-sort by id for subset (_NOTE: where clause has to come before sorting_)
+### sort by id for subset 
 
 ```
 select _COLUMN_NAMES_ from _TABLE_NAME_ where _WHERE_CLAUSE_ order by id;  
 ```
+_NOTE: where clause has to come before sorting_
 
-sort by id and list last N rows (_NOTE: limit has to come after sorting_)
+### sort by id and list last N rows
+
 ```
 select _COLUMN_NAMES_ from _TABLE_NAME_ order by id desc limit _NUM_ROWS_;  
 ```
-
+_NOTE: limit has to come after sorting_
 
 
 ***
-## Select with Where filter
+## Select with WHERE filter
 
 ### Filter with wildcard using LIKE
 
@@ -45,7 +47,6 @@ select _COLUMN_NAMES_ from _TABLE_NAME_ order by id desc limit _NUM_ROWS_;
 ```
 select _COLUMN_NAMES_ from _TABLE_NAME_ where _COLUMN_NAME_ like '%_QUERY_STRING_%';
 ```
-
 
 
 ### Get all that don't start with X using <> operator
