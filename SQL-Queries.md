@@ -10,41 +10,28 @@ Queries for table values
 select _COLUMN_NAME_ from _DATABASE_NAME_._TABLE_NAME_;
 ```
 
-OR
-
-```
-use _DATABASE_NAME_;
-select _COLUMN_NAME_ from _TABLE_NAME_;
-```
-
 ***
 ## List values for a range of rows
 
 ```
 select _COLUMN_NAMES_ from _DATABASE_NAME_._TABLE_NAME_ limit _START_, _NUM_ROWS_;
 ```
+_NOTE: The first record in the results will be one row after the _START_ value.  If `limit 20, 5`, it will list rows 21-25._
 
-OR
 
-after connecting to database (see each database for the connect command)
-```
-select _COLUMN_NAMES_ from _TABLE_NAME_ limit _START_, _NUM_ROWS_;
-```
 
 ### Select and Sort
 
-sort by id for subset (NOTE: where clause has to come before sorting)
+sort by id for subset (_NOTE: where clause has to come before sorting_)
 
 ```
 select _COLUMN_NAMES_ from _TABLE_NAME_ where _WHERE_CLAUSE_ order by id;  
 ```
 
-sort by id and list last N rows (NOTE: limit has to come after sorting)
+sort by id and list last N rows (_NOTE: limit has to come after sorting_)
 ```
 select _COLUMN_NAMES_ from _TABLE_NAME_ order by id desc limit _NUM_ROWS_;  
 ```
-NOTE: It starts one row after the _START_ value.  If you have O, it will list rows 21-25.
-
 
 
 
@@ -107,21 +94,24 @@ insert into TABLE_NAME (id, COL2, COL3) values(214,2,'three');
 
 ### Edit a record
 
+
+**replace entire record**
 ```
-replace into TABLE_NAME values(54,2,'new three');            # replaces entire record
-update TABLE_NAME set COL_NAME = 'new three' where id = 54;  # where id = 54 limits update specific record
+replace into TABLE_NAME values(54,2,'new three');
 ```
+_NOTE: The first value is the record id, which limits the update to that specific record._
 
-
-
-### Search and replace part of a value in a record's column
-
+**update value in column**
 ```
-update TABLE_NAME set COLUMN_NAME = replace(COLUMN_NAME,'OLD_SUBSTRING', 'NEW_SUBSTRING') where id=35; 
+update TABLE_NAME set COL_NAME = 'new three' where id = 54;
 ```
-_NOTE:  where id=35 limits update to specific record_
+_NOTE:  `where id = 54` limits the update to specific record._
 
-
+**search and replace part of a value in a record's column**
+```
+update TABLE_NAME set COLUMN_NAME = replace(COLUMN_NAME,'OLD_SUBSTRING', 'NEW_SUBSTRING') where id = 54; 
+```
+_NOTE:  `where id = 54` limits the update to specific record._
 
 
 ### Delete a record
@@ -130,10 +120,10 @@ _NOTE:  where id=35 limits update to specific record_
 delete from TABLE_NAME where id=897;
 ```
 
-
-
 ***
 ## Joins
+
+![image](https://user-images.githubusercontent.com/6855473/154693933-b143c3ff-9a52-49c1-bfa8-2531a48907ed.png)
 
 ### INNER
 
