@@ -6,7 +6,7 @@
 * open in Preview
   * File → Export...
     * nav to directory where you want it to be saved
-    * <Alt>(or <Option>) and click Format: droplist
+    * `<Alt>`(or `<Option>`) and click Format: droplist
     * select Microsoft Icon
     * Save
 
