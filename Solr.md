@@ -99,8 +99,7 @@ To see what a requestHandler returns, change the value of qt from /select to the
 | fl | fields to return in result | all | fl=id, name |
 | df | default field name (I think) that indicates field to search | all indexed fields | df=description |
 | wt | selects a Response Writer for formatting the query response | xml \| json | wt=json |
-| qf | list of fields and the "boosts" to associate with each of them when building DisjunctionMaxQueries  (see also SOLR df and qf explanation) | all indexed fields are required (???) | 	
-qf=title^20 description^10 |
+| qf | list of fields and the "boosts" to associate with each of them when building [DisjunctionMaxQueries](https://wiki.apache.org/solr/DisMaxQParserPlugin)  (see also [SOLR df and qf explanation](http://stackoverflow.com/questions/17363677/solr-df-and-qf-explanation)) | all indexed fields are required (???) | qf=title^20 description^10 |
 
 
 ***
