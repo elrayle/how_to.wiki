@@ -1,10 +1,10 @@
 This document includes structures of `expect` statements for common or not often used complex tests.
 
 ### Setup Notes
-* [Installing RSpec](https://github.com/elrayle/how_to/wiki/More-on-Rspec/rspec_setup#installing)
-* [Generating Tests](https://github.com/elrayle/how_to/wiki/More-on-Rspec/rspec_setup#generating_tests)
-* [Writing Tests](https://github.com/elrayle/how_to/wiki/More-on-Rspec/rspec_setup#writing_tests)
-* [Running Tests](https://github.com/elrayle/how_to/wiki/More-on-Rspec/rspec_setup#Running_tests)
+* [Installing RSpec](https://github.com/elrayle/how_to/wiki/rspec_setup#installing)
+* [Generating Tests](https://github.com/elrayle/how_to/wiki/rspec_setup#generating_tests)
+* [Writing Tests](https://github.com/elrayle/how_to/wiki/rspec_setup#writing_tests)
+* [Running Tests](https://github.com/elrayle/how_to/wiki/rspec_setup#Running_tests)
 
  
 
