@@ -69,19 +69,28 @@ rake db:migrate RAILS_ENV=test
 
 ### allow().to receive().with().and_return
 
+#### allow receive hash key
+example mocks `term_controller.params`
 ```
-# --- allow receive hash key -- example mocks `term_controller.params`
 allow(term_controller).to receive(:params).with(:name).and_return("My Name")
+```
 
-# --- allow receive hash key -- example mocks `request.path_parameters[:action]` # "search"
+example mocks `request.path_parameters[:action]` # "search"
+```
 allow(request).to receive_message_chain(:path_parameters, :[]).with(:action).and_return("search")
+```
 
-# --- allow message chain with arguments (works with allow and expect)
+#### allow message chain with arguments
+
+works with allow and expect
+```
 expect_any_instance_of(Hyrax::SolrQueryService).to receive(:with_model).with(model: ::Collection).once.and_return(inst_with_model = double)
 expect(inst_with_model).to receive(:with_field_pairs).with(field_pairs: field_pairs, join_with:  OR ).once.and_return(inst_with_full_query = double)
 expect(inst_with_full_query).to receive(:get_objects).with(use_valkyrie: true).once.and_return(collections)
+```
 
-# --- allow message chain with arguments for multiple instances of the same class (works with allow and expect)
+with arguments for multiple instances of the same class (works with allow and expect)
+```
 expect(Hyrax::SolrQueryService).to receive(:new).and_return(inst1 = double, inst2 = double) # first matching call return inst1, second matching call returns inst2
 expect(inst1).to receive(:with_model).with(model: ::Collection).and_return(inst1_with_model = double)
 expect(inst1_with_model).to receive(:with_field_pairs).with(field_pairs: field_pairs, join_with: ' OR ').and_return(inst1_with_full_query = double)
@@ -89,11 +98,16 @@ expect(inst1_with_full_query).to receive(:get_objects).with(use_valkyrie: true).
 expect(inst2).to receive(:with_model).with(model: ::Collection).and_return(inst2_with_model = double)
 expect(inst2_with_model).to receive(:with_field_pairs).with(field_pairs: field_pairs_for_col2, join_with: ' OR ').and_return(inst2_with_full_query = double)
 expect(inst2_with_full_query).to receive(:get_objects).with(use_valkyrie: true).and_return([collection2])
+```
 
-# ---  stub config setting
+####  stub config setting
+```
 allow(QaServer).to receive_message_chain(:config, :suppress_performance_gathering?).and_return(true)
+```
 
-# --- allow receive default to pass through to actually calling the method; followed by specific override
+#### specific override with default calling original
+First set the default to call original.  Then set the specific override condition(s).
+```
 allow(persister).to receive(:save).and_call_original
 allow(persister).to receive(:save).with(resource: instance_of(Hyrax::AdministrativeSet)).and_raise(RuntimeError)
 ```
