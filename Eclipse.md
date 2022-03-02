@@ -39,7 +39,7 @@ NOTES:
 * Screen: Define a New Server
   * At top of list, expand Apache
   * Select latest Tomcat vX.0 Server
-  * If Apache Tomcat vX.0 doesn't exist in Server runtime environment droplist, click Add... button beside Server runtime environment field  (I only had this option after I installed a Tomcat Server)
+  * If Apache Tomcat vX.0 doesn't exist in Server runtime environment droplist, click Add... button beside Server runtime environment field  (I only had this option after I installed a Tomcat Server)
   * Keep remaining defaults
   * Click Next
 * Screen: Tomcat Server
@@ -101,14 +101,14 @@ mkdir bin
 
 More comments to use to understand the instructions...
 
-1 - put log4j.properties in $CATALINA_HOME/lib 
-_NOTE:  The attached file has a few minor, but important, changes to it from what you would copy from the instructions page. It directs output to the CONSOLE._
+1 - put log4j.properties in $CATALINA_HOME/lib 
+_NOTE:  The attached file has a few minor, but important, changes to it from what you would copy from the instructions page. It directs output to the CONSOLE._
 
 2 - download log4j – This means, get the log4j.jar
-_NOTE:  I keep a copy in Downloads/_SAVE_/Java/jars_
+_NOTE:  I keep a copy in Downloads/_SAVE_/Java/jars_
 
-3 - download tomcat-juli.jar and tomcat-juli-adapters.jar 
-_NOTE:  I keep a copy in Downloads_SAVE_\Apache\Tomcat\log4j for tomcat_
+3 - download tomcat-juli.jar and tomcat-juli-adapters.jar 
+_NOTE:  I keep a copy in Downloads_SAVE_\Apache\Tomcat\log4j for tomcat_
 
 * go to download page for your version of tomcat
 * In the Binary Distrubutions section, under Extras, you'll find two links that start with JULI. These two links will download the specified jars.

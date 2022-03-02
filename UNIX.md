@@ -9,7 +9,7 @@
 ***
 ### Writing scripts for cd
 
-_NOTE: cd scripts won't work correctly from bin.  Need to add them as an alias in `.bashrc`._
+_NOTE: cd scripts won't work correctly from bin.  Need to add them as an alias in `.bashrc`._
 
 ```
 alias cdr="cd ~username/htdocs/rails/;pwd"
@@ -23,7 +23,7 @@ if [ -f ~/.bashrc ]; then
   source ~/.bashrc
 fi
 ```
- 
+ 
 
 ***
 ### Updating $PATH
@@ -36,13 +36,13 @@ update PATH
 ```
 PATH=$PATH\:/dir/path ; export PATH
 ```
- 
+ 
 
 To make this change persistent, add the following to `.bash_profile`
 ```
 export PATH="$PATH:~username/bin"
 ```
- 
+ 
 
 ***
 ### Append a line to a text file
@@ -64,7 +64,7 @@ Mac terminal
 
 * openssl md5 FILE_NAME
 
- 
+ 
 
 ***
 ### sudo, type, whereis, whoami, scp, echo, grep
@@ -81,9 +81,9 @@ Mac terminal
 | scp -r username@remote-host:/path/to/directory /local/path/to/where/you/want/to/put/it | scp -r username@my.server.com://var/app/current/.env ~/downloads | secure copy from remote to local machine | |
 | echo $SHELL | echo $SHELL | show which shell is running | |
 | grep -r pattern path | grep -r foo * | Starting at current directory, look for 'foo' in all files including subdirs. | NOTE: -r is only needed for recursive search through subdirs |
-| grep pattern path \| wc -l | grep "<record>" bib.xml \| wc -1	| Count the number of matches for grep. | In the example, it will count the number of times that <record> appears in file bib.xml. |
+| grep pattern path \| wc -l | grep "<record>" bib.xml \| wc -1	| Count the number of matches for grep. | In the example, it will count the number of times that <record> appears in file bib.xml. |
 
- 
+ 
 
 ***
 ### Working with Services
@@ -99,10 +99,10 @@ OR
 
 | Action | Command | Comments |
 | --- | --- | --- |
-| start | sudo service service_name start | ex. sudo service mysqld start |
-| stop | sudo service service_name stop | |
-| restart | sudo service service_name restart | | 
-| status | sudo service service_name status | | 
+| start | sudo service service_name start | ex. sudo service mysqld start |
+| stop | sudo service service_name stop | |
+| restart | sudo service service_name restart | | 
+| status | sudo service service_name status | | 
 
 
 ***
@@ -122,7 +122,7 @@ find / -name foo
 # suppress permission denied statements
 find /. -name *foo* 2>/dev/null
 ```
- 
+ 
 
 ***
 ### Tree command
@@ -152,7 +152,7 @@ _NOTE: If you are on the mac and it says tree is not a command, run the followin
 ```
 brew install tree
 ```
- 
+ 
 
 ***
 ### Create all directories on a path
@@ -160,7 +160,7 @@ brew install tree
 # creates directories /my    /my/path    /my/path/here   if they don't already exist
 mkdir -p /my/path/here/
 ```
- 
+ 
 
 ***
 ### pgrep, pidof, top, ps, kill
@@ -197,7 +197,7 @@ ps u -U root -u root -N     show all processes started by users other than root 
 # see all the processes I started
 ps -U username
 ```
- 
+ 
 
 Reference: [kill-process-in-linux-or-terminate-a-process-in-unix-or-linux-systems](http://www.cyberciti.biz/faq/kill-process-in-linux-or-terminate-a-process-in-unix-or-linux-systems/)
 
@@ -211,7 +211,7 @@ $ kill  4135
 
 _NOTE: You will have to use sudo if you didn't start the process._
 
- 
+ 
 
 ***
 ### Resuming a paused job after <ctrl><z>
@@ -222,17 +222,17 @@ $ jobs
 [1]+  Stopped                 vi test
 $ fg 1
 ```
-The #1 is identifying the job to resume in the case where there is more than one job paused.  If there is only one paused job, then the number is optional.
+The #1 is identifying the job to resume in the case where there is more than one job paused.  If there is only one paused job, then the number is optional.
 
 
- 
+ 
 
 ***
 ### Symbolic Links
 ```
 ln -s {real-filename} {symbolic-filename}
 ```
- 
+ 
 
 ***
 ### Compressing and Extracting tar.gz and zip files
@@ -254,14 +254,14 @@ unzip filename.zip
 ```
 
 
- 
+ 
 
 ***
 ### recursive diff
 ```
 diff -bur folder1/ folder2/
 ```
- 
+ 
 
 ***
 ### tail
@@ -275,7 +275,7 @@ tail -f /path/to/file
 # show last n lines as they update
 tail -n 60 -f /path/to/file
 ```
- 
+ 
 
 ***
 ### du
@@ -285,15 +285,15 @@ du -h . 2>/dev/null
 ```
 This will list all directories and subdirectories and show how many kB, MB, GB are used by each dir and it's subdirs.
 
- 
+ 
 
 how much space is used in the current directory summed
 ```
 du --max-depth=1 -c -h 2>/dev/null
 ```
-This will list all directories, but not subdirs.  Totals will include space used by each directory + their subdirs.
+This will list all directories, but not subdirs.  Totals will include space used by each directory + their subdirs.
 
- 
+ 
 
 ***
 ### Debugging full memory (RAM)
@@ -305,7 +305,7 @@ $ top
 ```
 _NOTE: <shift><m> sorts the top results by memory usage (i.e., %MEM)_
 
- 
+ 
 ```
 $ free -m
              total       used       free     shared    buffers     cached
@@ -313,20 +313,20 @@ Mem:         16041       1298      14742          0         36        131
 -/+ buffers/cache:       1130      14911
 Swap:            0          0          0
 ```
- 
+ 
 
 ***
 ### Debugging full memory (disk space)
 
-This will list all directories, but not subdirs.  Totals will include space used by each directory + their subdirs.
+This will list all directories, but not subdirs.  Totals will include space used by each directory + their subdirs.
 
 ```
 cd /
 du --max-depth=1 -c -h 2>/dev/null
 ```
- 
+ 
 
-For largest directory, navigate to it and run the command again.  Keep drilling down into directories until you find the one(s) that are eating up disk space.
+For largest directory, navigate to it and run the command again.  Keep drilling down into directories until you find the one(s) that are eating up disk space.
 
 On AWS, common problem locations:
 
@@ -334,6 +334,6 @@ On AWS, common problem locations:
 * /var/app/current/log
 * /var/log
 
- 
+ 
 
- 
+ 

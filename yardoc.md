@@ -11,7 +11,7 @@ Reference:
 $ gem install yard
 $ gem install redcarpet
 ```
-_NOTE: Install of redcarpet may not be required.  Yard now comes with several parsers preinstalled._
+_NOTE: Install of redcarpet may not be required.  Yard now comes with several parsers preinstalled._
 
 ### To run...
 
@@ -20,7 +20,7 @@ _NOTE: Install of redcarpet may not be required.  Yard now comes with several p
 $ yard doc
 $ yard doc -m markdown
 ```
-_NOTE: -m markdown  generates docs using GitHub style markdown.  The default is RDoc._
+_NOTE: -m markdown  generates docs using GitHub style markdown.  The default is RDoc._
 
 **Run for directory**
 ```

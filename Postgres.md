@@ -12,7 +12,7 @@ postgres=#
 Exit command line
 \q   # backslash q
 ```
- 
+ 
 
 ***
 ## List commands
@@ -28,7 +28,7 @@ Exit command line
 ```
 \c a_db_name
 ```
- 
+ 
 
 ### List roles (aka users)
 
@@ -57,7 +57,7 @@ Exit command line
 ```
 CREATE ROLE new_role_name WITH LOGIN ENCRYPTED PASSWORD 'password1' CREATEDB;
 ```
- 
+ 
 ### Create database
 
 ```
@@ -69,7 +69,7 @@ CREATE DATABASE new_database_name WITH OWNER a_role_name ENCODING 'UTF8';
 ```
 DROP DATABASE a_db_name;
 ```
- 
+ 
 
 ***
 ## Privileges & Access
@@ -95,12 +95,12 @@ ALTER DATABASE a_db_name OWNER TO new_owner;
 ```
 ALTER USER a_role_name WITH SUPERUSER;
 ```
- 
+ 
 
 ***
 # Postgres Service
 
-**Reference: https://launchschool.com/blog/how-to-install-postgresql-on-a-mac**
+**Reference: https://launchschool.com/blog/how-to-install-postgresql-on-a-mac**
 
 ### Connect to database
 
@@ -112,7 +112,7 @@ ALTER USER a_role_name WITH SUPERUSER;
 ```
 brew install postgresql
 ```
- 
+ 
 
 ### Connect to database
 
@@ -126,7 +126,7 @@ Prereq: Install Homebrew services (one time only)
 ```
 brew tap homebrew/services
 ```
- 
+ 
 
 Running postgres service
 
@@ -138,7 +138,7 @@ brew services stop postgresql
 
 NOTE: Restarts automatically after computer restart.
 
- 
+ 
 
 ### Connect to database
 
@@ -150,12 +150,12 @@ NOTE: Restarts automatically after computer restart.
 ```
 psql -V
 ```
- 
+ 
 
 ***
 ## Using with Rails...
 
-**Reference: https://launchschool.com/blog/how-to-install-postgresql-on-a-mac**
+**Reference: https://launchschool.com/blog/how-to-install-postgresql-on-a-mac**
 
 ### Install postgres gem
 
@@ -200,4 +200,4 @@ test:
   password: your_test_password_for_postgres
 ```
 
- 
+ 

@@ -16,7 +16,7 @@ select _COLUMN_NAME_ from _DATABASE_NAME_._TABLE_NAME_;
 ```
 select _COLUMN_NAMES_ from _DATABASE_NAME_._TABLE_NAME_ limit _START_, _NUM_ROWS_;
 ```
-_NOTE: The first record in the results will be one row after the _START_ value.  If `limit 20, 5`, it will list rows 21-25._
+_NOTE: The first record in the results will be one row after the _START_ value.  If `limit 20, 5`, it will list rows 21-25._
 
 
 

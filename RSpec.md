@@ -1,8 +1,12 @@
-### Installing Notes
-* [Installing RSpec for Rails](https://confluence.cornell.edu/display/~elr37/RSpec...+How+to#RSpec...Howto-InstallingNotes)
-* [Running RSpec Tests - First Time NOTES](https://confluence.cornell.edu/display/~elr37/Running+RSpec+Tests+-+First+Time+NOTES)
+This document includes structures of `expect` statements for common or not often used complex tests.
 
- 
+### Setup Notes
+* [Installing RSpec](https://github.com/elrayle/how_to/wiki/RSpec/rspec_setup.md#installing)
+* [Generating Tests](https://github.com/elrayle/how_to/wiki/RSpec/rspec_setup.md#generating_tests)
+* [Writing Tests](https://github.com/elrayle/how_to/wiki/RSpec/rspec_setup.md#writing_tests)
+* [Running Tests](https://github.com/elrayle/how_to/wiki/RSpec/rspec_setup.md#Running_tests)
+
+ 
 
 ### Arrays
 PASS
@@ -24,7 +28,7 @@ expect([1,2,3]).to include(1,4)         # EXTRA ITEM
 
 
 ### Pattern Matching with REGEX
-Test patterns at...  http://rubular.com/
+Test patterns at...  http://rubular.com/
 
 ```
 expect("foobar").to match /oba/

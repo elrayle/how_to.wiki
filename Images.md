@@ -11,7 +11,7 @@
     * Save
 
 
-### Check version of ImageMagick
+### Check version of ImageMagick
 
 ```
 $ convert -version

@@ -68,7 +68,7 @@ select table_name, table_rows from information_schema.tables where table_schema=
 select distinct table_name from information_schema.columns where column_name in ('_COLUMN_NAME_') and table_schema='_DATABASE_NAME_';
 ```
 
-### List of tables with foreign key IDs -- LIKE ('%_id')
+### List of tables with foreign key IDs -- LIKE ('%_id')
 
 ```
 select distinct table_name from information_schema.columns where column_name LIKE ('%_id') and table_schema='exhibits_staging';

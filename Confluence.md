@@ -2,7 +2,7 @@
 
 Linking to Attachments (Confluence Documentation)
 
- 
+ 
 ### Search for all pages I created
 
 In search box: `creatorName:elr37`
@@ -23,7 +23,7 @@ This requires the pages that have the progress bar to be defined first.  There a
 -->
 {HTML}
 ```
- 
+ 
 
 | Progress | Description |
 | --- | --- |
@@ -68,12 +68,12 @@ Common Legend/TOC usage at top of page:
 {toc}
 {column}
 ```
- 
+ 
 
 
 _NOTE: Don't include a space between HTML and } AND remove spaces from HTML comment tags <!-- and -->. The includes at this point are to make it easier to access the images for use on the page to mark status._
 
- 
+ 
 
 ### Example Table with colspan secondary headers
 
@@ -83,7 +83,7 @@ Add this include to the page that will use secondary headers...
 ```
 {include:~elr37:CSS Extensions}
 ```
- 
+ 
 
 Set up secondary headers in table with...
 ``
@@ -163,10 +163,10 @@ With space admin privileges, but without site admin privileges...
 
 
 
- 
+ 
 
- 
+ 
 
- 
+ 
 
- 
+ 

@@ -1,6 +1,6 @@
 ### References
 * [UI Query Screen](https://solr.apache.org/guide/7_6/query-screen.html#query-screen)
-* [Introduction](https://www.youtube.com/watch?v=TKcHFpJduOE)  (youtube)
+* [Introduction](https://www.youtube.com/watch?v=TKcHFpJduOE)  (youtube)
 
 ### Terminology
 
@@ -20,7 +20,7 @@ Document
 
 Field	
 * 0..m fields live in a document
-* various types:  text, numeric, date, etc.
+* various types:  text, numeric, date, etc.
 * type tells solr how to interpret the field and how it can be queried
 * type: String stores a word/sentence as an exact string without performing tokenization etc. Commonly useful for storing exact matches, e.g, for faceting.
 * type: Text typically performs tokenization, and secondary processing (such as lower-casing etc.). Useful for all scenarios when we want to match part of a sentence.
@@ -32,7 +32,7 @@ Facet
 
 index via...
 * Request Handlers & Update Handlers (via HTTP POST/PUT)
-  * default:  XML, Binary, JSON, CVS, etc.
+  * default:  XML, Binary, JSON, CVS, etc.
   * can define own handlers in config
 * Index Handlers
   * import from databases
@@ -74,7 +74,7 @@ To see what a requestHandler returns, change the value of qt from /select to the
 
 * receive XML, JSON, CSV, or binary (via HTTP GET)
 * request handlers (via HTTP GET)
-  * default:  /admin, /select, /spell
+  * default:  /admin, /select, /spell
   * can define own handlers in config
 * search components
   * query
@@ -84,7 +84,7 @@ To see what a requestHandler returns, change the value of qt from /select to the
   * statistics
   * debug
   * clustering
-* search process  (see [Common Query Parameters](https://wiki.apache.org/solr/CommonQueryParameters))
+* search process  (see [Common Query Parameters](https://wiki.apache.org/solr/CommonQueryParameters))
 
 
 | | description | default | example |
@@ -99,7 +99,7 @@ To see what a requestHandler returns, change the value of qt from /select to the
 | fl | fields to return in result | all | fl=id, name |
 | df | default field name (I think) that indicates field to search | all indexed fields | df=description |
 | wt | selects a Response Writer for formatting the query response | xml \| json | wt=json |
-| qf | list of fields and the "boosts" to associate with each of them when building [DisjunctionMaxQueries](https://wiki.apache.org/solr/DisMaxQParserPlugin)  (see also [SOLR df and qf explanation](http://stackoverflow.com/questions/17363677/solr-df-and-qf-explanation)) | all indexed fields are required (???) | qf=title^20 description^10 |
+| qf | list of fields and the "boosts" to associate with each of them when building [DisjunctionMaxQueries](https://wiki.apache.org/solr/DisMaxQParserPlugin)  (see also [SOLR df and qf explanation](http://stackoverflow.com/questions/17363677/solr-df-and-qf-explanation)) | all indexed fields are required (???) | qf=title^20 description^10 |
 
 
 ***
@@ -138,7 +138,7 @@ Specific Features
   * etc.
 * solrconfig.xml
   * register Request Handlers for querying the index
-  * register Update Handlers for indexing documents
+  * register Update Handlers for indexing documents
   * register Event Handlers for searcher events (e.g. queries to execute to warm new searches)
   * activate version-dependent features in Lucene
   * Lib directives indicates where Solr can find JAR files for extensions
@@ -155,7 +155,7 @@ Specific Features
 
 Defined in schema.xml
 
-### Hyrax Data Types: 
+### Hyrax Data Types: 
 
 Reference: [schema.xml](https://github.com/samvera/hyrax/blob/3.0.0-release/.dassie/solr/conf/schema.xml)
 
@@ -163,8 +163,8 @@ defined by `<types><fieldType>...</></>`
 
 | postfix code | meaning |
 | --- | --- |
-| t | text  (tokenized) |
-| te | english text  (tokenized) |
+| t | text  (tokenized) |
+| te | english text  (tokenized) |
 | s | string |
 | i | integer | 
 | it - trie integer |
@@ -180,7 +180,7 @@ defined by `<types><fieldType>...</></>`
 | ll | location |
 | coordinate | trie double to index lat and long of a location with indexed=true/stored=false |
 
-NOTE: letter indicates the postfix indicator that sets the type for Hyrax dynamic fields.  Ex. name_tsi means that name has type="text"
+NOTE: letter indicates the postfix indicator that sets the type for Hyrax dynamic fields.  Ex. name_tsi means that name has type="text"
 
 ### Hyrax Field Def Parameters:
 
@@ -195,7 +195,7 @@ defined by `<fields><dynamicField>...</></>`
 | v | termPosition | sets **termPosition** to true | ??? |
 | v | termOffsets | sets **termOffsets** to true | ??? |
 
-NOTE: letter indicates the postfix indicator that sets that parameter to true for Hyrax dynamic fields.  Ex. name_tsi means that name has `stored=true,indexed=true`
+NOTE: letter indicates the postfix indicator that sets that parameter to true for Hyrax dynamic fields.  Ex. name_tsi means that name has `stored=true,indexed=true`
 
 ### Examples for values of stored and indexed:
 
@@ -258,7 +258,7 @@ http://localhost:8983/solr/#/development/select?q=book
 
 #### Delete
 
-NOTE: Examples use stream.body to show how to do this through a URL.  Usually done via HTTP POST.
+NOTE: Examples use stream.body to show how to do this through a URL.  Usually done via HTTP POST.
 
 Delete by ID
 ```
@@ -324,7 +324,7 @@ Return facets for a specific field, category, with counts for each value of cate
 http://localhost:8983/solr/#/development/select?q=book&fl=id,name,price&facet=on&facet.field=category
 ```
 
-Partial Response  as relates to returned facet information.
+Partial Response  as relates to returned facet information.
 ```
 <lst name="facet_counts">
   <lst name="facet_queries" />
@@ -345,7 +345,7 @@ Return facets for a specific field, category, with specific value for category, 
 http://localhost:8983/solr/#/development/select?q=book&fl=id,name,price&facet=on&facet.field=category&fq=category:electronics
 ```
 
-Partial Response  as relates to returned facet information.
+Partial Response  as relates to returned facet information.
 ```
 <lst name="facet_counts">
   <lst name="facet_queries" />
