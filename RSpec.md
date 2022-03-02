@@ -1,8 +1,6 @@
-Table of Contents
-
-Installing Notes
-Installing RSpec for Rails
-Running RSpec Tests - First Time NOTES
+### Installing Notes
+* [Installing RSpec for Rails](https://confluence.cornell.edu/display/~elr37/RSpec...+How+to#RSpec...Howto-InstallingNotes)
+* [Running RSpec Tests - First Time NOTES](https://confluence.cornell.edu/display/~elr37/Running+RSpec+Tests+-+First+Time+NOTES)
 
  
 
