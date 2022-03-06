@@ -18,6 +18,7 @@
 ### SysOpts
 
 * AWS Elastic Beanstalk
+  * [[AWS-EB: Best Practices for Rails app using AWS Elastic Beanstalk]]
   * [[Update Bundler on AWS Elastic Beanstalk]]
   * [[Set up Sidekiq for Rails app on AWS Elastic Beanstalk]]
   * [[Setting System Time to ET on AWS Elastic Beanstalk]]
