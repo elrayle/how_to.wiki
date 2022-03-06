@@ -17,6 +17,7 @@
 
 ### SysOpts
 
+* [[AWS Elastic Beanstalk]]
 * [[EB]]
 * [[Roo]]
 
