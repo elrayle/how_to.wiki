@@ -22,6 +22,7 @@
   * [[AWS-EB: Update Bundler on AWS Elastic Beanstalk]]
   * [[AWS-EB: Set up Sidekiq for Rails app on AWS Elastic Beanstalk]]
   * [[AWS-EB: Setting System Time to ET on AWS Elastic Beanstalk]]
+* [[Multi-Server Deployment Strategy]]
 
 
 ### Compilation & CI Tools
