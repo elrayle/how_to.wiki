@@ -32,12 +32,13 @@
 
 ### Languages (coding)
 
-* [[PHP]]
-* [[Ruby & Rails]]
-* [[javascript]]
-* [[RSpec]]
+* [[Golang]]
 * [[Java]]
   * [[Roo]]
+* [[javascript]]
+* [[PHP]]
+* [[Ruby & Rails]]
+* [[RSpec]]
 
 ### Languages (encoding)
 
