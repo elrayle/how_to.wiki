@@ -110,9 +110,51 @@ lrg_slc := make([]int, 5, 500) // allocate a 5-item slice with capacity 500 and 
 
 #### Maps
 
+Unordered collection of key-value pairs.
+
+Characteristics:
+* key type is the same for all keys
+* value type is the same for all values
+* key type can be any type
+* value type can be any type
+* allocation with make creates a map with lenght 0
+* can add a new item in the map without manually allocating memory
+* length changes by adding/removing map items
+
+Create with...
+```go
+m := make(map[string]int)      // allocate a 0-item map with string keys and int values
+m["January"] = 1               // add item to map with key "January" and value 1; map now has length 1
+m["February"] = 2              // add item to map with key "February" and value 2; map now has length 2
+
+metric := map[string]string {
+        "mm": "millimeter", 
+		"m":  "meter", 
+		"km": "kilometer",
+}                              // allocate a 3-item map with string keys and string values initialized with values
+
+imonths := map[int][2]string {
+1: [2]string{ "Jan", "January" },
+2: [2]string{ "Feb", "February" },
+}                              // allocate a 2-item map with int keys and 2-string array values initialized with values
+
+smonths := map[[2]string]int {
+	    [2]string{ "Jan", "January" }: 1,
+        [2]string{ "Feb", "February" }: 2,
+}                              // allocate a 2-item map with int keys and 2-string array values initialized with values
+```
+
+Access with...
+```go
+m["January"]                   // returns 1
+metric["km"]                   // returns "kilometer"
+imonths[2]                      // returns ["Feb" "February"]
+smonths[[2]string{ "Jan", "January" }] // returns 1
+```
 
 #### Structs
 
+#### Custom Defined Types
 
 ## Control
 
