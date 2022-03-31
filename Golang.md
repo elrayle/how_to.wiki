@@ -1,7 +1,7 @@
 **Reference**
 * [golang.org](https://golang.org) (official website)
-  * [Docs](https://go.dev/doc/)
-  * [Package](https://pkg.go.dev/)
+  * Docs ([language spec](https://go.dev/ref/spec)) ([tutorials](https://go.dev/doc/))
+  * Packages ([search](https://pkg.go.dev/)) ([standard library](https://pkg.go.dev/std))
   * [Sandbox](https://go.dev/play/)
 * [github/golang](https://github.com/golang) (go language)
 * [Project Layout](https://github.com/golang-standards/project-layout)
@@ -10,6 +10,12 @@
 ## Language Basics
 
 ### Declaring Variables
+
+Reference:
+* [Types](https://go.dev/ref/spec#Types)
+* [strings pkg](https://pkg.go.dev/strings)
+
+_NOTE: Double quotes are used for strings. Single quotes are used for a rune._ 
 
 Strictly typed, but with some provisions for inferred typing.  Either way, once typed, the type cannot be changed.
 
@@ -32,8 +38,8 @@ Multiple defined at once:
 
 ```go
 var (
+    s = "Hello"                // infers type is string from the value assigned
     i = 1                      // infers type is int from the value assigned
-	s = "Hello"                // infers type is string from the value assigned
 	f = 2.3                    // infers type is float64 from the value assigned
 )
 ```
@@ -63,14 +69,17 @@ x[0] = 1                       // array values are [1 0 0 0 0]
 x[2] = 3                       // array values are [1 0 3 0 0]
 x[4] = 5                       // array values are [1 0 3 0 5]
 x[5] = 6                       // results in compile-time error `array index 5 out of bounds [0:5]`
+xl := len(x)                   // returns 5 as the length of the array
 
 y := [5]int { 1, 2, 3 }        // allocate a 5-item array initialized with values [1 2 3 0 0]
+yl := len(y)                   // returns 5 as the length of the array
 
-z := [5]int{
+z := [4]int{
         1,
         2,
         3,
-}                              // allocate a 5-item array initialized with values [1 2 3 0 0]
+}                              // allocate a 4-item array initialized with values [1 2 3 0]
+zl := len(z)                   // returns 4 as the length of the array
 
 ze := [2]int{
         1,
@@ -99,6 +108,8 @@ _NOTE: When specifying a range, the bottom of the range is inclusive, but the to
 a := [5]int { 0, 1, 2, 3, 4 }  // allocate a 5-item array with initialized with values [0 1 2 3 4]
 slc := a[0:3]                  // creates a 3-item slice with capacity 5 with values [0 1 2]
 slc = [3:5]                    // sets slice to 2-items with capacity 5 and values [3 4]
+al := len(a)                   // 5 - length of array a
+slcl := len(slc)               // 2 - length of slice slc
 
 inf_slc := []int { 0, 1, 2 }   // allocate a 3-item slice with capacity 3 and values [0 1 2]
 sub_slc := inf_slc[1:3]        // creates a 2-item slice with capacity 3 and values [1 2]
@@ -144,17 +155,63 @@ smonths := map[[2]string]int {
 }                              // allocate a 2-item map with int keys and 2-string array values initialized with values
 ```
 
-Access with...
+Access item with...
 ```go
 m["January"]                   // returns 1
 metric["km"]                   // returns "kilometer"
-imonths[2]                      // returns ["Feb" "February"]
+imonths[2]                     // returns ["Feb" "February"]
 smonths[[2]string{ "Jan", "January" }] // returns 1
+```
+
+Delete item with...
+```go
+delete(metric, "mm")           // deletes item "mm" from metric map
+metric["mm"]                   // accessing after delete returns blank for type (e.g. "" for string, 0 for int, etc.)
 ```
 
 #### Structs
 
+This section describes `structs` as a basic multi-value type.  See the [Advanced](#advanced) for more on `structs`.
+
+Characteristics:
+* can be defined to hold any mix of types
+
+```go
+var item struct {
+        name    string
+        desc    string
+        price   float32
+        on_hand int
+        on_sale bool
+}
+item.name = "shirt"
+item.desc = "a cool shirt"
+item.price = 9.99
+item.on_hand = 21
+item.on_sale = false
+```
+
 #### Custom Defined Types
+
+Characteristics:
+* can be used to give a type name to any existing type
+* can be used to give a type name to a struct (most common usage)
+
+```go
+type my_int int                // creates a new type my_int that behaves the same as int (probably don't want to do this)
+var i my_int
+i = 3
+
+type Item struct {
+        name    string
+        desc    string
+        price   float32
+        on_hand int
+        on_sale bool	
+}                              // creates a new type Item that has the fields defined in the struct 
+shirt := Item{ name: "shirt", desc: "a cool shirt", price: 9.99, on_hand: 21, on_sale: false }
+shoes := Item{ name: "shoes", desc: "cool pair of shoes", price: 74.99, on_hand: 4, on_sale: true }
+```
 
 ## Control
 
@@ -204,6 +261,64 @@ for i := 1; i <= 3; i++ {
 
 ### Structs and Functions as Object Oriented Programming
 
-In oop, this is used to define instance variables.
+#### Class
+
+A class defines attributes and methods.  Attributes are defined by the fields in a struct type.  Methods are the 
+functions that receive a parameter of the struct type.
+
+For organizational purposes, the struct and functions can be stored in a package.
+
+Example: Define a class to describe rectangles.
+
+Class name: Rectangle
+
+```go
+type Rectangle struct ...
+```
+
+#### Attributes
+
+Characteristics:
+* attributes are the fields in the class' struct type  
+* capitalizing the first letter of the field indicates the field is public and can be used anywhere the instance 
+of the class is available.
+* starting a field with a lower case indicates that only methods for the class should read/write the value of 
+that field
+
+```go
+type Cat struct {
+	Legs int
+	has_tail   int
+	sound  int
+	since_epoc int
+}
+```
+
+#### Methods
+
+Methods are functions that receive the struct type representing the class.
+
+```go
+func NewRectangle(height, width int) Rectangle {
+  r := Rectangle{ height, width, height * width }
+}
+
+func Expand(r *Rectangle, factor int) {
+	r.area = r.height * r.width if r.area == nil
+	r.area
+}
+```
+
+#### Object
+
+
+To support OOP, 
+* struct
+  * defined as a type that represents the class (e.g. Rectangle)
+  * define public instance variables (e.g. `Height int`, `Width int`) - external callers can set/read directly
+  * define private instance variables (e.g. `area int`) - external callers cannot set or read
+* functions
+  * receive the struct's type as an argument (e.g. `func (r *Rectangle)`)
+  * defines public methods (e.g. `func (r *Rectanble) Area() int`) - 
 
 
