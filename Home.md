@@ -39,6 +39,7 @@
 * [[javascript]]
 * [[PHP]]
 * [[Ruby & Rails]]
+  * [[Ruby Performance Testing]] 
 * [[RSpec]]
 
 ### Languages (encoding)
@@ -66,3 +67,4 @@
 * [[Images]]
 * [[Sound Processing]]
 * [[GitHub Branch Ranaming]]
+* [[Stack Components]] (project links)
