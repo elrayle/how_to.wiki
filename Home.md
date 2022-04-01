@@ -39,7 +39,10 @@
 * [[javascript]]
 * [[PHP]]
 * [[Ruby & Rails]]
-  * [[Ruby Performance Testing]] 
+  * [[Ruby Language]]
+  * [[Ruby Blocks, Procs, and Lambdas]]
+  * [[Ruby Prepends]]
+  * [[Ruby Performance Testing]]
 * [[RSpec]]
 
 ### Languages (encoding)
