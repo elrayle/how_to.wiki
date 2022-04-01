@@ -18,6 +18,7 @@
 ### SysOpts
 
 * AWS Elastic Beanstalk
+  * [[Elastic-Beanstalk]] (general how-to) 
   * [[AWS-EB: Best Practices for Rails app using AWS Elastic Beanstalk]]
   * [[AWS-EB: Update Bundler on AWS Elastic Beanstalk]]
   * [[AWS-EB: Set up Sidekiq for Rails app on AWS Elastic Beanstalk]]
@@ -64,4 +65,4 @@
 
 * [[Images]]
 * [[Sound Processing]]
-
+* [[GitHub Branch Ranaming]]
