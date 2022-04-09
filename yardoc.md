@@ -17,21 +17,21 @@ _NOTE: Install of redcarpet may not be required.  Yard now comes with several pa
 
 **Run for all files**
 ```
-$ yard doc
-$ yard doc -m markdown
+$ bundle exec yard doc
+$ bundle exec yard doc -m markdown
 ```
 _NOTE: -m markdown  generates docs using GitHub style markdown.  The default is RDoc._
 
 **Run for directory**
 ```
-$ yard doc app
-$ yard doc -m markdown app
+$ bundle exec yard doc app
+$ bundle exec yard doc -m markdown app
 ```
 
 **Run for a file**
 ```
-$ yard doc app/models/my_model.rb
-$ yard doc -m markdown app/models/my_model.rb
+$ bundle exec yard doc app/models/my_model.rb
+$ bundle exec yard doc -m markdown app/models/my_model.rb
 ```
 
 ### @see examples
