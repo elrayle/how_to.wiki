@@ -3,9 +3,74 @@
   * Docs ([language spec](https://go.dev/ref/spec)) ([tutorials](https://go.dev/doc/))
   * Packages ([search](https://pkg.go.dev/)) ([standard library](https://pkg.go.dev/std))
   * [Sandbox](https://go.dev/play/)
+  * [A Tour of Go](https://go.dev/tour/welcome/1)
 * [github/golang](https://github.com/golang) (go language)
 * [Project Layout](https://github.com/golang-standards/project-layout)
 * [Go Frameworks](https://github.com/avelino/awesome-go)
+* [Understanding Modules and Packages](https://www.digitalocean.com/community/tutorials/how-to-use-go-modules)
+
+## App Basics
+
+### Parts of an application
+
+* project directory (e.g. `my_app`)
+  * `main.go` - required for executing an app
+  * `go.mod` - defines module name, go version, and dependencies
+* sub-directories - define organization of code within the app
+
+### Naming Conventions/Requirements
+
+Characteristics of the app structure:
+* MUST have a starting folder with the same name as the app (e.g. `my_app`)
+* MUST have starting point `main.go` file in the starting folder
+
+Characteristics of the starting point for an app:
+* MUST filename: main.go
+* MUST package: main (i.e. `package main`)
+* MAY have imports to include packages (e.g. `import "fmt"`)
+* MUST function: main (i.e. `func main()`)
+* MAY have additional functions
+* MAY have type definitions
+
+Characteristics of additional files:
+* MUST filename: all lower case, `_` to separate words, end with `.go`
+* MAY location: in same directory as `main.go` or in subdirectory
+* TYPICAL package: same name as directory (not sure this is a requirement)
+
+### Running an app
+
+#### Running without compiling
+Running the app from the starting point (i.e. `main.go` in `package main`):
+```go
+go run main.go
+```
+OR
+```go
+go run .
+```
+
+#### Running compiled app
+
+##### Compile
+Build the app from the starting point (i.e. `main.go` in `package main`):
+```go
+go build .
+```
+Creates executable app named the same module defined in `go.mod`.  This is typically the same as the name of the directory holding the starting point `main.go`
+```go
+$ pwd
+~/projects/my_app
+$ grep module go.mod
+module my_app
+$ ls
+main.go
+my_app
+```
+
+##### Run
+```go
+./my_app
+```
 
 ## Language Basics
 
@@ -261,14 +326,24 @@ for i := 1; i <= 3; i++ {
 
 ### Structs and Functions as Object Oriented Programming
 
+To support OOP,
+* struct
+  * defined as a type that represents the class (e.g. Rectangle)
+  * define public instance variables (e.g. `Height int`, `Width int`) - external callers can set/read directly
+  * define private instance variables (e.g. `area int`) - external callers cannot set or read
+* functions
+  * receive the struct's type as receiver (e.g. `func (r *Rectangle) method_name(parm_name parm_type) return_type`)
+  * defines public methods (e.g. `func (r *Rectanble) Area() int`)
+  * defines private methods (e.g. `func (r *Rectanble) calculate_area() int`)
+
 #### Class
 
 A class defines attributes and methods.  Attributes are defined by the fields in a struct type.  Methods are the 
-functions that receive a parameter of the struct type.
+functions that receive the struct type.
 
-For organizational purposes, the struct and functions can be stored in a package.
+_Question: For organizational purposes, is the struct and functions normally stored in a package._
 
-Example: Define a class to describe rectangles.
+**Example: Define a class to describe rectangles**
 
 Class name: Rectangle
 
@@ -283,42 +358,306 @@ Characteristics:
 * capitalizing the first letter of the field indicates the field is public and can be used anywhere the instance 
 of the class is available.
 * starting a field with a lower case indicates that only methods for the class should read/write the value of 
-that field
+that field.
+
+**Example: Define a class with public and private attributes**
+
+Class name: Rectangle
+Public attributes: Height, Width
+Private attributes: area
 
 ```go
-type Cat struct {
-	Legs int
-	has_tail   int
-	sound  int
-	since_epoc int
+type Rectangle struct {
+	Height int
+	Width  int
+	area   int
 }
 ```
+
+_NOTE: What this means is that Height and Width will be visible outside the package where Rectangle is defined, but area won't.  So within the package, you can do anything with area.  But outside the package, area won't be visible.
 
 #### Methods
 
-Methods are functions that receive the struct type representing the class.
+Methods are functions that receive the struct type representing the class. The receiver is specified before the method name.  In the following example, `(r Rectangle)` is the receiver and identifies this function as a method of the Rectangle class (i.e. Rectangle struct type).
 
 ```go
-func NewRectangle(height, width int) Rectangle {
-  r := Rectangle{ height, width, height * width }
+// Grow expands the height and width of a rectangle (public method)
+func (r *Rectangle) Grow(delta_height, delta_width int) {
+  r.Height += delta_height
+  r.Width += delta_width
+  r.area = 0
 }
 
-func Expand(r *Rectangle, factor int) {
-	r.area = r.height * r.width if r.area == nil
-	r.area
+// Area returns the area of the rectangle (public method)
+func (r *Rectangle) Area() int {
+  if r.area <= 0 {
+    r.calculate_area()
+  }
+  return r.area
+}
+
+// calculate_area calculates the area of the rectangle (private method)
+func (r *Rectangle) calculate_area() {
+    r.area = r.height * r.width	
 }
 ```
 
+_NOTE: If you don't pass in a pointer to the `Rectangle`, then `r` will be a copy of the passed in `Rectangle` and any changes will not update the original._
+
+_NOTE: Methods Grow and Area are public and will be visible outside the package where Rectangle is defined, but private method calculate_area won't.  So within the package, you can directly call calculate_area.  But outside the package, calculate_area method won't be visible.
+
 #### Object
 
+An object is an instance of a class (i.e. struct type) that has methods (i.e. func with the struct type as the receiver).  In this example, `rect` is an instance of `Rectangle`.
 
-To support OOP, 
-* struct
-  * defined as a type that represents the class (e.g. Rectangle)
-  * define public instance variables (e.g. `Height int`, `Width int`) - external callers can set/read directly
-  * define private instance variables (e.g. `area int`) - external callers cannot set or read
-* functions
-  * receive the struct's type as an argument (e.g. `func (r *Rectangle)`)
-  * defines public methods (e.g. `func (r *Rectanble) Area() int`) - 
+```go
+rect := Rectangle { 2, 3, 0 }
+```
+
+_NOTE: Within the package, you have to include a value for `area` even though it is private.  Not sure what happens if you create the Rectangle outside the package.
+
+#### Class methods
+
+There aren't any class methods per se, but if there is a single class in a package, then any public methods that do not receive the instance of the class are class methods.
+
+_NOTE: Not sure if it is common practice for a package to define one-and-only-one class (i.e. struct type).
+
+#### Class constants
+
+Similar to class constants.
+
+## Organization
+
+### Modules
+
+Referenced:
+* [Go Modules Reference](https://go.dev/ref/mod) (official go docs)
+
+#### Using modules
+
+* import the module in code
+* download the dependency
+  * OPTION 1: a single dependency
+```go
+    $ go get github.com/org/repo/path/to/module
+```
+  * OPTION 2: all dependencies imported in code that are not yet downloaded (in current directory)
+```go
+    $ go get .
+```
+* list currently downloaded dependencies
+```go
+    $ go list -m all
+```
+
+#### Defining a module
+
+The module is the top directory of the project.  The main.go file is typically (always???) in this directory.  The name of the module is defined in go.mod.
+
+```go
+module my_module
+```
+
+### Packages
+
+Reference: 
+* [Style guideline for Go packages](https://rakyll.org/style-packages/)
+
+#### Definition 
+"A package in Go is simply a directory/folder with one or more .go files inside of it."
+
+#### Package Naming Conventions
+* All lower case.
+* Single word.  Do NOT use snake case or camel case. (e.g. GOOD: datastore, BAD: data_store, dataStore). 
+* Shorter is better.  
+* Specific is better, but must be unique. (e.g. GOOD: datastore, BAD: common)
+* No plurals (e.g. GOOD: datastore, BAD: datastores)
+
+#### Package Path Conventions
+* Don't expose internal directory organization in the import path (e.g. src, pkg).  TODO: Not completely sure how to avoid this yet.
 
 
+#### Defining in code
+
+* Comment describing the package.  Will display in godoc and other documentation tools.  The first sentence is critical, as some tools may only show that.
+* Declare package following Naming Conventions
+* Optionally, identify code location from which `go get` must grab your code when it is used as a dependency in an external application.  Insures the dependency cannot be downloaded from multiple locations potentially causing namespace clashing and unexecutable code.
+
+```go
+// Package datastore ... (does what)
+package datastore // import github.com/repo/package
+```
+
+
+## Development Process and Lifecycle
+
+### Inline Code Documentation
+
+Reference:
+* [Godoc: documenting Go code](https://go.dev/blog/godoc) (go blogs)
+* [example doc.go](https://github.com/googleapis/google-cloud-go/blob/main/datastore/doc.go)
+
+Run local doc server: (port # is an example)
+```go
+godoc -http=6060
+```
+
+#### What files get documented
+
+* everything in $GOROOT/src/pkg
+* everything in $GOPATH work spaces
+* -path flag
+* running: `godoc .` in a source directory
+
+#### What to document
+
+type, variable, constant, function, and package
+
+#### Conventions
+* first sentence should encapsulate the purpose of the thing being documented and should stand on its own if the rest of the documentation were dropped (for packages, the first sentence will appear in the package list)
+* use sentences to describe
+  * what it does (purpose)
+  * details that might impact what happens
+  * what will be returned
+
+Example
+```go
+// Fprint formats using the default formats for its operands and writes to w.
+// Spaces are added between operands when neither is a string.
+// It returns the number of bytes written and any write error encountered.
+func Fprint(w io.Writer, a ...interface{}) (n int, err error) {
+```
+
+* comments not directly above items listed in 'What to document' will be ignored
+* EXCEPTION - comments starting with `// BUG(who)` will be included as known issues and will be listed at the end of the documentation in the Notes -> Bugs section.
+
+```go
+// Title treats s as UTF-8-encoded bytes and returns a copy with all Unicode letters that begin
+// words mapped to their title case.
+//
+// BUG(rsc): The rule Title uses for word boundaries does not handle Unicode punctuation properly.
+func Title(s []byte) []byte {
+```
+
+_NOTE: Not clear what the `who` is.  In the example, it is `rsc`, but there is nothing in the method that refers to `rsc`.  Is this a person who identified the bug, or is responsible for a fix for the bug?_
+
+#### Controlling output
+
+* Same Paragraph: adjacent lines are in the same paragraph
+* New Paragraph: use blank line to start a new paragraph
+* Pre-formatted test:  begin line with extra spaces
+* URLS: automatically convert to html links
+
+#### Long documentation
+
+If documentation is long, include a file in the package's directory called `doc.go`.
+
+#### Deprecations
+
+Include `Deprecated:` in method documentation and it will be identified as deprecated in documentation.
+
+Example
+```go
+// Title treats s as UTF-8-encoded bytes and returns a copy with all Unicode letters that begin
+// words mapped to their title case.
+//
+// Deprecated: The rule Title uses for word boundaries does not handle Unicode
+// punctuation properly. Use golang.org/x/text/cases instead.
+func Title(s []byte) []byte {
+```
+
+### Debugging
+
+Reference:
+[Golang Debugging with Delve](https://golang.cafe/blog/golang-debugging-with-delve.html)
+
+#### Setup
+```go
+go get github.com/go-delve/delve/cmd/dlv
+```
+
+Also required:
+* xcode be installed  `xcode-select --install`
+* `go env GOBIN` - includes path to where dlv command was installed (e.g. `~/go/bin`)
+* $PATH includes GOBIN path (e.g. `export PATH="$PATH:$GOBIN"`)
+
+_QUESTION: Install for every project?  Or is this install once and used by every project?_
+
+#### Debugging
+
+Reference:
+[CLI list of commands](https://github.com/derekparker/delve/tree/master/Documentation/cli)
+
+Start debugger: (substitute name of file you want to debug for `main.go`)
+```
+dlv debug main.go
+```
+
+Set breakpoint:
+```go
+break ./main.go:10
+```
+
+Commands:
+* `break ./main.go:10`
+* `print x` - shows the value of variable x
+* `call c.Errors` - executes the method call `c.Errors` and shows the result
+* `next` - next line
+* `step` - step into function
+* `stepout` - step out of current function
+* `restart` - restart program from within the debugger
+* `continue` - continue running to next breakpoint
+
+### Testing
+
+Reference:
+* [Example of Hello World simple test](https://go.dev/doc/tutorial/add-a-test) (official go tutorial)
+* [testing pkg](https://pkg.go.dev/testing) (standard library)
+* [Testing in Go: Test Doubles by Example](https://ieftimov.com/posts/testing-in-go-test-doubles-by-example/)
+
+#### Test basics
+
+**Naming and Documentation**
+* filename: same as source with `_test.go` extension (e.g. `hello.go` is tested in `hello_test.go`)
+* import: import testing package (i.e. `import "testing"`)
+* testname:
+  * start with `Test`
+  * followed by method name `GenerateID`
+  * followed by brief expectation `CalledTwice`
+  * for full name: `TestGenerateIDCalledTwice`
+  * comment above func declaration should set the expectation of what the test does and expected results (e.g. 
+```go
+      // TestGenerateIDCalledTwice calls album.generateID twice and expects each id to be different
+```
+  * single parameter `t` of type `T` (i.e. `func TestGenerateIDCalledTwice(t *testing.T)`)
+
+**Test Code**
+* start with setup
+  * set an expected value (if applies)
+* call method
+  * set actual value (if applies) 
+* check condition
+  * if actual != expected // handle failure
+  * if some_other_condition // handle failure
+* do nothing if passing
+* call one of the failure methods (see [testing#T](https://pkg.go.dev/testing#T))
+  * common to use `Fatalf` with a format string + args - logs the failure and stops execution immediately
+
+Example testing actual return value against expected return value
+```go
+// TestValidTitleWhenExists
+func TestValidTitleWhenExists(t *testing.T) {
+	expected = true
+	actual = album.validTitle("GoodTitle")
+	if actual != expected {
+		t.Fatalf(`validTitle`)
+    }
+}
+
+
+```
+
+Example testing complex situation
+```go
+
+```
