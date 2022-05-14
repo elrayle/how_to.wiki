@@ -142,14 +142,30 @@ GRANT ALL ON _DATABASE_NAME_.* TO _USERNAME_@localhost IDENTIFIED BY '_USERPASSW
 
 
 
-Queries for table values
+### Queries for table values
 List values for a specific column
+```
 select _COLUMN_NAME_ from _DATABASE_NAME_._TABLE_NAME_;
-
+```
 OR
-
+```
 use _DATABASE_NAME_;
 select _COLUMN_NAME_ from _TABLE_NAME_;
+```
+
+***
+## Working with threads and connection pools
+
+### How many connections are in use?
+```
+show status where variable_name = 'threads_connected';
+```
+
+### What is running in the connections?
+```
+show processlist;
+```
+
 
 
 
