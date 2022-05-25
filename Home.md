@@ -35,11 +35,7 @@
 * [[Golang]]
 * [[javascript]]
 * [[PHP]]
-* [[Ruby & Rails]]
-  * [[Ruby Language]]
-  * [[Ruby Blocks, Procs, and Lambdas]]
-  * [[Ruby Prepends]]
-  * [[Ruby Performance Testing]]
+* [Ruby & Rails](https://github.com/elrayle/rails_concepts/wiki)
 * [[RSpec]]
 
 ### Languages (encoding)
