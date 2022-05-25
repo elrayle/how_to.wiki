@@ -69,5 +69,5 @@
 
 * [[Images]]
 * [[Sound Processing]]
-* [[GitHub Branch Ranaming]]
+* [[GitHub Branch Renaming]]
 * [[Stack Components]] (project links)
