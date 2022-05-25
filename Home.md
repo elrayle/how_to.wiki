@@ -33,8 +33,6 @@
 ### Languages (coding)
 
 * [[Golang]]
-* [[Java]]
-  * [[Roo]]
 * [[javascript]]
 * [[PHP]]
 * [[Ruby & Rails]]
