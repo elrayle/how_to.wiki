@@ -36,7 +36,6 @@
 * [[javascript]]
 * [[PHP]]
 * [Ruby & Rails](https://github.com/elrayle/rails_concepts/wiki)
-* [[RSpec]]
 
 ### Languages (encoding)
 
