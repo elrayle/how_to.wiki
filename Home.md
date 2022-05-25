@@ -72,3 +72,4 @@
 * [[GitHub Branch Renaming]]
 * [[Stack Components]] (project links)
 * [[Word Press]]
+* [[Authorities and Linked Data: Making Authorities Accessible as Linked Data]]
