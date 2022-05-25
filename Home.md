@@ -2,7 +2,6 @@
 
 ### Operating Systems
 
-* [[Windows]]
 * [[UNIX]]
 
 ### Databases
