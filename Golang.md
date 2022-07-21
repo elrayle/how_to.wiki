@@ -661,3 +661,27 @@ Example testing complex situation
 ```go
 
 ```
+
+**Run Tests**
+
+Not sure of all options, but here are a few.  Not completely sure this all works.
+
+Run all
+```
+go test
+```
+
+Run one
+```
+go test -run TestName
+```
+
+Verbose to see which tests run and their results.
+```
+go test -v
+go test -v -run TestName
+```
+
+Questions:
+* Will `go test` run all tests in current directory and all subdirectories?
+* If there are multiple test files in the same directory, will `go test -run TestName` run all tests of that name in all test files in that directory?
