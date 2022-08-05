@@ -685,3 +685,32 @@ go test -v -run TestName
 Questions:
 * Will `go test` run all tests in current directory and all subdirectories?
 * If there are multiple test files in the same directory, will `go test -run TestName` run all tests of that name in all test files in that directory?
+
+----
+## Patterns
+
+### Context
+
+Video: [Advanced Golang: Channels, Context and Interfaces Explained](https://www.youtube.com/watch?v=VkGQFFl66X4)
+
+
+### Channels
+
+Video: [Advanced Golang: Channels, Context and Interfaces Explained](https://www.youtube.com/watch?v=VkGQFFl66X4)
+
+
+### Type Reflection
+
+References:
+* [reflect package Documentation](https://pkg.go.dev/reflect)
+
+Common uses:
+
+```
+var myvar interface{}
+myvar = "foo"
+myvar_type := reflect.TypeOf(myvar)
+
+fmt.Println("myvar type: ", myvar_type)           // string
+fmt.Println("myvar type: ", myvar_type.String())  // string
+```
