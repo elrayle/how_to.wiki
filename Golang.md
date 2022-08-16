@@ -432,6 +432,7 @@ Similar to class constants.
 
 Referenced:
 * [Go Modules Reference](https://go.dev/ref/mod) (official go docs)
+* [How to Use Go Modules](https://www.digitalocean.com/community/tutorials/how-to-use-go-modules)
 
 #### Using modules
 
@@ -615,6 +616,12 @@ Reference:
 * [testing pkg](https://pkg.go.dev/testing) (standard library)
 * [Testing in Go: Test Doubles by Example](https://ieftimov.com/posts/testing-in-go-test-doubles-by-example/)
 
+#### Testing in VSCode
+
+* install GO extension
+* beaker icon in left tool menu will list tests
+* run tests from list of tests
+
 #### Test basics
 
 **Naming and Documentation**
@@ -688,6 +695,11 @@ Questions:
 
 ----
 ## Patterns
+
+### Interfaces
+
+Reference:
+* 
 
 ### Context
 
