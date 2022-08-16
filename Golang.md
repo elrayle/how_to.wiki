@@ -9,6 +9,7 @@
 * [Go Frameworks](https://github.com/avelino/awesome-go)
 * [Understanding Modules and Packages](https://www.digitalocean.com/community/tutorials/how-to-use-go-modules)
 
+
 ## App Basics
 
 ### Parts of an application
@@ -699,7 +700,7 @@ Questions:
 ### Interfaces
 
 Reference:
-* 
+* https://www.timr.co/go-interfaces-the-tricky-parts/
 
 ### Context
 
