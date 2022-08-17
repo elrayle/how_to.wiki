@@ -697,6 +697,11 @@ Questions:
 ----
 ## Patterns
 
+### Generating Code
+
+References:
+* https://go.dev/blog/generate
+
 ### Interfaces
 
 Reference:
