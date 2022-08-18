@@ -722,13 +722,93 @@ Video: [Advanced Golang: Channels, Context and Interfaces Explained](https://www
 References:
 * [reflect package Documentation](https://pkg.go.dev/reflect)
 
-Common uses:
+#### Common ways to get type info using reflection:
 
-```
+```go
 var myvar interface{}
 myvar = "foo"
-myvar_type := reflect.TypeOf(myvar)
+reflectedValue := reflect.ValueOf(myvar)  // returns reflect.Value
+myvarKind := reflectedValue.Kind()        // returns reflect.Kind
+myvarType := reflectedValue.Type()        // returns reflect.Type
+myvarType = reflect.TypeOf(myvar)         // returns reflect.Type
+reflect.String                            // returns reflect.Kind
+```
 
-fmt.Println("myvar type: ", myvar_type)           // string
+#### Using reflection to get field info for a struct
+
+```
+type WordCount struct {
+  Words string
+  Count int
+}
+wordCount := WordCount{"hello world", 2}
+
+reflectedValue := reflect.ValueOf(wordCount).Elem()
+
+for i := 0; i < reflectedValue.NumField(); i++ {
+  field := reflectedValue.Field(i)
+  fieldName := reflectedValue.Type().Field(i).Name
+  fieldType := field.Type()
+  fieldValue := field.String() // returns value as string no matter field type
+                               // may want to use something like `strconv.FormatInt(field.Int(), 10)`
+
+  fmt.Println("fieldName: ", fieldName, "   fieldType: ", fieldType, "   fieldValue: ", fieldValue)
+}
+```
+Output:
+```
+fieldName: Words   fieldType: String   fieldValue: hello world
+fieldName: Count   fieldType: int64   fieldValue: 2
+```
+
+#### Doing different things based on type:
+
+[Example switching based on kind](https://go.dev/play/p/souZZGVJUBa)
+
+Good for base types
+```go
+kind := reflectedValue.Kind()        // returns reflect.Kind
+switch kind {
+case reflect.Array, reflect.Slice:
+  fmt.Println("do something when it is an array")
+case reflect.String:
+  fmt.Println("do something when it is a string")
+case reflect.Int64:
+  fmt.Println("do something when it is an integer")
+case reflect.Bool:
+  fmt.Println("do something when it is a boolean")
+case reflect.TypeOf(MyStruct{}).Kind()
+  fmt.Println("do something for a specific struct type")
+case reflect.TypeOf(MyStruct{}).Kind()
+  fmt.Println("do something for a specific struct type")
+case reflect.Struct:
+  fmt.Println("do something for all structs")
+default:
+  fmt.Println("do something when something else")
+}
+```
+
+Example switching based on type
+
+Good for specific struct types
+```go
+type = reflect.TypeOf(myvar)
+switch type {
+case reflect.TypeOf(StructType1{})
+  fmt.Println("do something when it is StructType1")
+case reflect.TypeOf(StructType2{})
+  fmt.Println("do something when it is StructType2")
+case reflect.TypeOf(String)
+  fmt.Println("do something when it is a String")
+default:
+  fmt.Println("do something when something else")
+}
+```
+
+#### Converting to string -- useful for debugging
+
+myvar_type_str := myvar_type.String()
+
+fmt.Println("myvar type: ", myvar_type)           // Println automatically calls String()
 fmt.Println("myvar type: ", myvar_type.String())  // string
 ```
