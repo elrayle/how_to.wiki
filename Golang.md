@@ -807,6 +807,29 @@ default:
 
 #### Converting to string -- useful for debugging
 
+Figuring out values and types of a struct variable and its parts:
+```
+type WordCount struct {
+  Words string
+  Count int
+}
+wordCount := WordCount{"hello world", 2}
+
+// get values
+reflect.ValueOf(wordCount).String()               // <pkgname.WordCount Value> OR result of String() method
+reflect.ValueOf(wordCount.Words).String()         // hello world
+reflect.ValueOf(wordCount.Count).String()         // <int Value>
+reflect.ValueOf(wordCount.Count).Int()            // 2
+fmt.Println(reflect.ValueOf(wordCount.Count).String()) // <int Value>
+fmt.Println(reflect.ValueOf(wordCount.Count))     // 2
+
+// get types
+reflect.ValueOf(wordCount).Type().String()        // pkgname.WordCount
+reflect.ValueOf(wordCount.Words).Type().String()  // String
+reflect.ValueOf(wordCount.Count).Type().String()  // int
+```
+
+```
 myvar_type_str := myvar_type.String()
 
 fmt.Println("myvar type: ", myvar_type)           // Println automatically calls String()
