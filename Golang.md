@@ -777,9 +777,7 @@ case reflect.Int64:
   fmt.Println("do something when it is an integer")
 case reflect.Bool:
   fmt.Println("do something when it is a boolean")
-case reflect.TypeOf(MyStruct{}).Kind()
-  fmt.Println("do something for a specific struct type")
-case reflect.TypeOf(MyStruct{}).Kind()
+case reflect.TypeOf(MyStruct{}).Kind():
   fmt.Println("do something for a specific struct type")
 case reflect.Struct:
   fmt.Println("do something for all structs")
@@ -792,13 +790,13 @@ Example switching based on type
 
 Good for specific struct types
 ```go
-type = reflect.TypeOf(myvar)
+type := reflect.TypeOf(myvar)
 switch type {
-case reflect.TypeOf(StructType1{})
+case reflect.TypeOf(StructType1{}):
   fmt.Println("do something when it is StructType1")
-case reflect.TypeOf(StructType2{})
+case reflect.TypeOf(StructType2{}):
   fmt.Println("do something when it is StructType2")
-case reflect.TypeOf(String)
+case reflect.TypeOf(String):
   fmt.Println("do something when it is a String")
 default:
   fmt.Println("do something when something else")
