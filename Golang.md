@@ -322,6 +322,13 @@ for i := 1; i <= 3; i++ {
 }
 ```
 
+Over array
+```go
+ints := []int{1, 2, 3}
+for _, i := range ints {
+	fmt.Println(i)
+}
+```
 
 ## Advanced
 
