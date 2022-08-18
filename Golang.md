@@ -727,11 +727,11 @@ References:
 ```go
 var myvar interface{}
 myvar = "foo"
-reflectedValue := reflect.ValueOf(myvar)  // returns reflect.Value
-myvarKind := reflectedValue.Kind()        // returns reflect.Kind
-myvarType := reflectedValue.Type()        // returns reflect.Type
-myvarType = reflect.TypeOf(myvar)         // returns reflect.Type
-reflect.String                            // returns reflect.Kind
+myvarValue := reflect.ValueOf(myvar)    // returns reflect.Value
+myvarType := reflectedValue.Type()      // returns reflect.Type
+myvarType = reflect.TypeOf(myvar)       // returns reflect.Type
+myvarKind := reflectedValue.Kind()      // returns reflect.Kind
+strKind := reflect.String               // returns reflect.Kind
 ```
 
 #### Using reflection to get field info for a struct
