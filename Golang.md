@@ -697,6 +697,16 @@ go test -v
 go test -v -run TestName
 ```
 
+Run all in package
+```
+go test -v ./path/to/package
+```
+
+Run one in package
+```
+go test -v ./path/to/package -run TestName
+```
+
 Questions:
 * Will `go test` run all tests in current directory and all subdirectories?
 * If there are multiple test files in the same directory, will `go test -run TestName` run all tests of that name in all test files in that directory?
