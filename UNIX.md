@@ -259,9 +259,17 @@ unzip filename.zip
 ***
 ### recursive diff
 ```
-diff -bur folder1/ folder2/
+diff -br folder1/ folder2/
 ```
- 
+where,
+* -r = recursive
+* -b = ignore space changes
+
+ignoring a directory
+```
+diff --exclude=.git -r folder1 folder2
+```
+
 
 ***
 ### tail
