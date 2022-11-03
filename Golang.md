@@ -668,8 +668,6 @@ func TestValidTitleWhenExists(t *testing.T) {
 		t.Fatalf(`validTitle`)
     }
 }
-
-
 ```
 
 Example testing complex situation
@@ -677,7 +675,60 @@ Example testing complex situation
 
 ```
 
-**Run Tests**
+Example run tests in parallel when `--parallel` flag + number of tests that can run at the same time (e.g. `--parallel 4`) AND tests are marked for parallel
+```go
+t.Parallel()
+```
+
+Example skipping longer tests when `--short` flag is set during test command
+```go
+if testing.Short() {
+  t.Skip("Message describing why skipped.")
+}
+```
+
+Example extra logging when `-v` flag set is set during test command
+```go
+if testing.Verbose() {
+  log.Println("Extra information to print for this test when -v flag is set on test command.")
+}
+```
+
+#### Tests that create examples in go docs
+
+These are external tests in order to require package name to use public methods.  
+
+* package name is package where code is defined + `_test` (e.g. `spdxexp_test`)
+* begin test name with `Example` + method name (e.g. `ExampleSatisfies`)
+* print output to console (e.g. `fmt.Println(spdxexp.Satisfies("MIT", []string{"MIT"})`)
+* comment after print shows expected result (e.g. `// Output: true`)
+
+```go
+package spdxexp_test
+
+func ExampleSatisfies() {
+  res := spdxexp.Satisfies("MIT", []string{"MIT"})
+  fmt.Println(res)
+  // Output: true
+}
+```
+_NOTE: Not sure the println is required._
+
+
+In docs, this will look like...
+
+Code:
+```
+res := spdxexp.Satisfies("MIT", []string{"MIT"})
+fmt.Println(res)
+```
+
+Output:
+```
+true
+```
+
+#### Run Tests
 
 Not sure of all options, but here are a few.  Not completely sure this all works.
 
@@ -689,6 +740,11 @@ go test
 Run one
 ```
 go test -run TestName
+```
+
+Run tests matching runs all tests that have `Name` as part of their name.
+```
+go test -run=Name
 ```
 
 Verbose to see which tests run and their results.
