@@ -63,7 +63,24 @@ select id, COL2 from users where substr(COL2,1,5) <> 'guest';
 select id, COL2 from users where COL2 IN ('vulue1','value2','value3');
 ```
 
+### Select and Where for JSON Columns
 
+Reference: https://ubiq.co/database-blog/how-to-query-json-column-in-mysql/
+
+Select value from json blob...
+```
+select json_column_name->'$.jsonField' limit 1;
+```
+
+Apply where based on value in json blob...
+```
+select id where json_column_name->'$.jsonField'="jsonFieldValue" limit 1;
+```
+
+Example:
+```
+select data->'$.firstName' as FirstName, data->'$.lastName' as LastName from customers where data->'$.state'="GA";
+```
 
 ***
 ## Counting results
