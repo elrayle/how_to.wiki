@@ -1,5 +1,25 @@
+## Sqlite CLI
+
+Start CLI:
+```
+sqlite3 _DBNAME_.sqlite
+```
+
+Exit CLI:
+```
+<CTRL><D>
+```
+
+## Browser Viewer 
+
+(no longer seem to have this installed)
+
 _NOTE: Chrome has a viewer built in.  Drag the *.sqlite file into an empty browser window and it will automatically open the viewer._
 
+
+## Queries specific to Sqlite
+
+See also: [SQL Queries](https://github.com/elrayle/how_to/wiki/SQL-Queries)
 
 ### Count number of rows in each table
 
