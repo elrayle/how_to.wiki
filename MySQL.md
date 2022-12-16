@@ -31,6 +31,12 @@ show databases;
 use _DATABASE_NAME_;
 ```
 
+### Database in use
+
+```
+SELECT DATABASE() FROM DUAL;
+```
+
 ### List of users
 
 ```
