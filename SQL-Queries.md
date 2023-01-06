@@ -60,7 +60,7 @@ select id, COL2 from users where substr(COL2,1,5) <> 'guest';
 ### Get all that have one of a set of values using IN
 
 ```
-select id, COL2 from users where COL2 IN ('vulue1','value2','value3');
+select id, COL2 from users where COL2 IN ('value1','value2','value3');
 ```
 
 ### Select and Where for JSON Columns
