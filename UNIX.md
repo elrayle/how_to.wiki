@@ -229,10 +229,17 @@ The #1 is identifying the job to resume in the case where there is more than one
 
 ***
 ### Symbolic Links
+
+Add
 ```
 ln -s {real-filename} {symbolic-filename}
 ```
  
+Remove
+```
+rm {symbolic-filename}
+```
+
 
 ***
 ### Compressing and Extracting tar.gz and zip files
