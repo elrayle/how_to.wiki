@@ -35,6 +35,19 @@ Execute the following in the terminal to get a count of row in the application d
 echo "SELECT 'SELECT count(*), \"' || name || '\" FROM ' || name || ';'  FROM sqlite_master WHERE type = 'table';" | sqlite3 -readonly "development.sqlite3" | sqlite3 -readonly "development.sqlite3"
 ```
 
+### List Columns in a Table
+
+```
+PRAGMA table_info(<TABLE_NAME>);
+```
+example results
+```
+0|id|INTEGER|0||1
+1|property_name|VARCHAR(4096)|1||0
+2|executed_at|INT|1||0
+```
+
+
 
 
 
