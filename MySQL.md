@@ -37,6 +37,12 @@ use _DATABASE_NAME_;
 SELECT DATABASE() FROM DUAL;
 ```
 
+OR
+
+```
+status;
+```
+
 ### List of users
 
 ```
