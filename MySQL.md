@@ -178,7 +178,10 @@ show status where variable_name = 'threads_connected';
 show processlist;
 ```
 
-
+### Get kill command to kill long running processes
+```
+select group_concat(concat('KILL ', id, ';') separator ' ') from information_schema.processlist where user = '_USER_' and Time > '300';
+```
 
 
 
