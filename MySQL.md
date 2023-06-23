@@ -182,6 +182,9 @@ show processlist;
 ```
 select group_concat(concat('KILL ', id, ';') separator ' ') from information_schema.processlist where user = '_USER_' and Time > '300';
 ```
+_NOTE: Replace `_USER_` with a user that has privileges to execute the query._
+
+Submit the results of the select query to kill the long running processes.
 
 
 
