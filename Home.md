@@ -40,7 +40,7 @@
 ### Languages (encoding)
 
 * [[RDF]]
-
+* [[protobuf]] (Google protocal-buffers)
 
 ### Components
 
