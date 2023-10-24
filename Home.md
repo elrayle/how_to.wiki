@@ -10,6 +10,7 @@
 * [[MySQL]]
 * [[Postgres]]
 * [[sqlite]]
+* [[MongoDB shell]]
 * [[Solr]]
 * [[Solrizer Reference]]
 * [[Valkyrie]]
