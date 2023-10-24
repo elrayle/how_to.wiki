@@ -76,6 +76,12 @@ db.dropDatabase()
 db.coll.drop()
 ```
 
+### Delete user
+
+```
+db.dropUser("root")
+```
+
 ### Create collection
 
 Example because there isn't a generic simple command.
@@ -113,6 +119,8 @@ db.COLLECTION_NAME.findOne() - returns first
 db.COLLECTION_NAME.find() - returns next 20 results
 db.COLLECTION_NAME.find({name: "Max", age: 32}) - all that match name=Max && age=32 (implicit logical "AND")
 ```
+
+_NOTE: COLLECTION_NAME is either a single word (e.g. `curations`) or a hyphenated name (e.g. `['definitions-trimmed']`)_
 
 ### Counting
 
