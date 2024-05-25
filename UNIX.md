@@ -290,7 +290,13 @@ tail -f /path/to/file
 # show last n lines as they update
 tail -n 60 -f /path/to/file
 ```
- 
+
+***
+### head
+```
+# show first 10 lines
+head -n 10 filename
+```
 
 ***
 ### du
